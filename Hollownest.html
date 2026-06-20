@@ -1,0 +1,1220 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panteões de Hallownest — O Templo dos Deuses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ====================================================
+   TOKENS & RESET
+   ==================================================== */
+:root {
+  /* Paleta por panteão */
+  --c-void:       #060810;
+  --c-void2:      #0c0f18;
+  --c-shell:      #171c28;
+  --c-shell-edge: #232a3a;
+  --c-bone:       #ede7d9;
+  --c-bone-dim:   #a09890;
+  --c-bone-faint: #605a54;
+
+  /* Assinaturas de cor — um por panteão */
+  --masters:   #7fc9c8; /* Cristal / Cidades */
+  --hunters:   #8fba5a; /* Floresta / Fungos */
+  --nightmare: #c06aaa; /* Pesadelo / Profundezas */
+  --knowledge: #e8a84c; /* Alma / Ruínas */
+  --lords:     #cc4455; /* Abismo / Radiância */
+
+  --c-accent: var(--masters); /* padrão, sobrescrito inline */
+
+  --font-display: 'Cinzel', serif;
+  --font-body:    'IM Fell English', serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --max-w: 1020px;
+  --radius: 1px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--c-void);
+  color: var(--c-bone);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+a { color: var(--masters); text-underline-offset: 3px; }
+::selection { background: var(--lords); color: var(--c-bone); }
+:focus-visible { outline: 2px solid var(--knowledge); outline-offset: 3px; }
+
+/* ====================================================
+   FUNDO AMBIENT — TEIAS E RUNAS
+   ==================================================== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 80% 40% at 20% 10%, rgba(127,201,200,0.045) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(204,68,85,0.055) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Grade de runas subtil */
+.rune-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ede7d9' stroke-width='0.5'%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Cline x1='40' y1='22' x2='40' y2='58'/%3E%3Cline x1='22' y1='40' x2='58' y2='40'/%3E%3Cline x1='27' y1='27' x2='53' y2='53'/%3E%3Cline x1='53' y1='27' x2='27' y2='53'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+/* ====================================================
+   HERO
+   ==================================================== */
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 7rem 1.5rem 5rem;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(6,8,16,.70),
+      rgba(6,8,16,.92)
+    ),
+    url('https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/e98cffce-5eb7-438b-a225-767cde3b087c/df2888i-e7855182-c6c7-4902-8046-4e9421eb5e1f.png/v1/fill/w_1192,h_670,q_70,strp/hollow_knight_wallpaper___godhome_water_by_brightdarknessxx_df2888i-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzIwIiwicGF0aCI6Ii9mL2U5OGNmZmNlLTVlYjctNDM4Yi1hMjI1LTc2N2NkZTNiMDg3Yy9kZjI4ODhpLWU3ODU1MTgyLWM2YzctNDkwMi04MDQ2LTRlOTQyMWViNWUxZi5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.XMjy4Cfrgae9mUXajVR2_7fDdqEw7K_bmX5UMKkxwKY');
+  background-size: cover;
+  background-position: center;
+  z-index: -2;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--masters);
+  margin-bottom: 1.8rem;
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6.5vw, 5rem);
+  letter-spacing: 0.12em;
+  margin: 0;
+  line-height: 1.12;
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(170deg, var(--c-bone) 20%, #c9bfb0 75%, #847a71 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  display: block;
+  font-size: 0.48em;
+  letter-spacing: 0.28em;
+  color: var(--c-bone-dim);
+  -webkit-text-fill-color: var(--c-bone-dim);
+  margin-bottom: 0.5rem;
+}
+
+.hero-lede {
+  position: relative;
+  z-index: 2;
+  max-width: 44ch;
+  margin: 1.8rem 0 0;
+  font-style: italic;
+  color: var(--c-bone-dim);
+  font-size: 1.1rem;
+}
+
+.hero-stats {
+  position: relative;
+  z-index: 2;
+  margin-top: 3rem;
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.hero-stat strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.4rem;
+  color: var(--knowledge);
+  line-height: 1;
+}
+
+.hero-stat span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-bone-faint);
+}
+
+/* linha decorativa sob hero */
+.hero-divider {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--c-shell-edge) 20%, var(--c-shell-edge) 80%, transparent);
+}
+
+/* ====================================================
+   LAYOUT GERAL
+   ==================================================== */
+main {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+section {
+  padding: 5.5rem 0;
+  border-bottom: 1px solid var(--c-shell-edge);
+}
+section:last-of-type { border-bottom: none; }
+
+.sec-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--c-bone-faint);
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.sec-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  margin: 0 0 0.8rem;
+  color: var(--c-bone);
+  letter-spacing: 0.06em;
+}
+
+.sec-body {
+  color: var(--c-bone-dim);
+  max-width: 68ch;
+  margin: 0;
+}
+
+/* ====================================================
+   INTRO — COM CITAÇÃO ESTILIZADA
+   ==================================================== */
+.intro-text p {
+  color: var(--c-bone-dim);
+  max-width: 68ch;
+  font-size: 1.05rem;
+}
+.intro-text p + p { margin-top: 1.1rem; }
+.intro-text strong { color: var(--c-bone); }
+
+.lore-quote {
+  margin: 3rem 0 0;
+  border-left: 2px solid var(--c-shell-edge);
+  padding: 1.4rem 1.8rem;
+  background: var(--c-shell);
+  border-radius: var(--radius);
+  position: relative;
+}
+.lore-quote::before {
+  content: '"';
+  font-family: var(--font-display);
+  font-size: 5rem;
+  color: var(--c-shell-edge);
+  position: absolute;
+  top: -1rem;
+  left: 1rem;
+  line-height: 1;
+}
+.lore-quote p {
+  font-style: italic;
+  color: var(--c-bone-dim);
+  margin: 0;
+  font-size: 1rem;
+}
+.lore-quote cite {
+  display: block;
+  margin-top: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-bone-faint);
+  font-style: normal;
+}
+
+/* ====================================================
+   ANATOMIA DO COMBATE
+   ==================================================== */
+.anatomy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+  margin-top: 2.5rem;
+}
+
+.anat-card {
+  background: var(--c-shell);
+  border: 1px solid var(--c-shell-edge);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  position: relative;
+  transition: border-color 0.2s, transform 0.2s;
+  overflow: hidden;
+}
+.anat-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--accent-color, var(--masters));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.anat-card:hover { border-color: var(--accent-color, var(--masters)); transform: translateY(-2px); }
+.anat-card:hover::after { opacity: 1; }
+
+.anat-glyph {
+  width: 32px; height: 32px;
+  color: var(--accent-color, var(--masters));
+  margin-bottom: 1rem;
+}
+.anat-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.5rem;
+  color: var(--c-bone);
+}
+.anat-card p { margin: 0; color: var(--c-bone-dim); font-size: 0.94rem; }
+
+/* ====================================================
+   PANTEÕES — TABS DE NAVEGAÇÃO
+   ==================================================== */
+.pan-nav {
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--c-shell-edge);
+  margin-bottom: 3.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pan-nav::-webkit-scrollbar { display: none; }
+
+.pan-tab {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.4rem;
+  border: none;
+  background: transparent;
+  color: var(--c-bone-faint);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+  position: relative;
+}
+.pan-tab:hover { color: var(--c-bone-dim); }
+.pan-tab.active {
+  color: var(--tab-color);
+  border-bottom-color: var(--tab-color);
+}
+
+.pan-panel {
+  display: none;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pan-panel.active { display: block; }
+
+.pan-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(6,8,16,.92) 0%,
+      rgba(6,8,16,.80) 35%,
+      rgba(6,8,16,.95) 100%
+    ),
+    var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: .22;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Cabeçalho de cada panteão */
+.pan-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--c-shell-edge);
+  padding: 2rem 1.5rem 2rem;
+}
+.pan-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--pan-color);
+  opacity: 0.12;
+  position: absolute;
+  top: -1rem;
+  left: -0.5rem;
+  pointer-events: none;
+  letter-spacing: -0.05em;
+}
+.pan-header-left { position: relative; }
+
+.pan-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  letter-spacing: 0.1em;
+  margin: 0 0 0.4rem;
+  color: var(--pan-color, var(--masters));
+  line-height: 1.15;
+}
+.pan-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--c-bone-faint);
+  display: block;
+  margin-bottom: 1rem;
+}
+.pan-desc { color: var(--c-bone-dim); font-size: 0.97rem; max-width: 52ch; }
+
+.pan-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  background: rgba(23, 28, 40, 0.6);
+  backdrop-filter: blur(5px);
+  border: 1px solid var(--c-shell-edge);
+  padding: 1.2rem 1.5rem;
+  border-radius: var(--radius);
+  min-width: 100px;
+  text-align: center;
+}
+.pan-badge strong {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: var(--pan-color);
+  line-height: 1;
+}
+.pan-badge span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-bone-faint);
+}
+
+/* Grade de chefes */
+.boss-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.1rem;
+  padding: 0 1.5rem 2rem;
+}
+
+.boss-card {
+  background: rgba(23, 28, 40, 0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--c-shell-edge);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  position: relative;
+  transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.boss-card:hover {
+  border-color: var(--pan-color, var(--masters));
+  transform: translateY(-6px);
+}
+
+/* Retratos de chefes */
+.boss-portrait {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 0 12px rgba(255,255,255,.08));
+  transition: transform .3s ease, filter .3s ease;
+}
+
+.boss-card:hover .boss-portrait {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 18px var(--pan-color));
+}
+
+.boss-order {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--c-bone-faint);
+  text-transform: uppercase;
+}
+
+.boss-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.18rem;
+  letter-spacing: 0.06em;
+  color: var(--c-bone);
+  margin: 0;
+  line-height: 1.25;
+}
+.boss-name em {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.82em;
+  color: var(--c-bone-dim);
+  display: block;
+  margin-top: 0.1rem;
+}
+
+.boss-desc {
+  margin: 0;
+  color: var(--c-bone-dim);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.boss-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 1px;
+  opacity: 0.7;
+  margin-top: 0.2rem;
+  align-self: flex-start;
+}
+
+/* boss duplo / especial / final */
+.boss-card.duo { grid-column: span 2; }
+.boss-card.duo .boss-name { font-size: 1.3rem; }
+
+.final-boss {
+  border-width: 2px;
+  box-shadow: 0 0 24px rgba(255,255,255,.08);
+}
+
+/* ====================================================
+   FAIXA DE ÁREA DO JOGO
+   ==================================================== */
+.area-stripe {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 1.5rem 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-bone-faint);
+}
+.area-stripe::before, .area-stripe::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--c-shell-edge);
+}
+.area-stripe::before { flex: 0 0 2.5rem; }
+
+/* ====================================================
+   LINHA DO TEMPO — PROGRESSÃO
+   ==================================================== */
+.timeline-section { position: relative; }
+
+.timeline-section::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 320px;
+  margin-bottom: 4rem;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(6,8,16,0),
+      rgba(6,8,16,.95)
+    ),
+    url('https://preview.redd.it/days-17-31-v0-kk53lr86zq4f1.png?width=1080&crop=smart&auto=webp&s=7ad500cc9fe67d93830cc32b5fd9d89e443545dc');
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--radius);
+  border: 1px solid var(--c-shell-edge);
+}
+
+.tl-spine {
+  position: absolute;
+  left: 0.6rem;
+  top: 360px; /* ajustado pelo offset da imagem */
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--masters), var(--hunters), var(--nightmare), var(--knowledge), var(--lords));
+  opacity: 0.4;
+}
+.tl-items { padding-left: 3rem; }
+
+.tl-item {
+  position: relative;
+  margin-bottom: 3rem;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.tl-item.visible { opacity: 1; transform: translateX(0); }
+
+.tl-dot {
+  position: absolute;
+  left: -2.55rem;
+  top: 0.3rem;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--dot-color, var(--masters));
+  box-shadow: 0 0 0 3px var(--c-void), 0 0 8px var(--dot-color, var(--masters));
+}
+
+.tl-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dot-color, var(--masters));
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.tl-item h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  margin: 0 0 0.4rem;
+  color: var(--c-bone);
+  letter-spacing: 0.05em;
+}
+.tl-item p {
+  margin: 0;
+  color: var(--c-bone-dim);
+  font-size: 0.93rem;
+  max-width: 56ch;
+}
+
+/* ====================================================
+   FINALE
+   ==================================================== */
+.finale {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--c-shell);
+  border: 1px solid var(--lords);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+}
+.finale::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(204,68,85,0.18), transparent 70%);
+  pointer-events: none;
+}
+.finale-glyph { color: var(--lords); margin: 0 auto 1.5rem; display: block; }
+.finale h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  letter-spacing: 0.1em;
+  color: var(--c-bone);
+  margin: 0 0 1.2rem;
+  position: relative;
+}
+.finale p {
+  max-width: 54ch;
+  margin: 0 auto;
+  color: var(--c-bone-dim);
+  font-size: 0.98rem;
+  position: relative;
+}
+
+/* ====================================================
+   FOOTER
+   ==================================================== */
+footer {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--c-bone-faint);
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--c-shell-edge);
+}
+footer em { font-style: italic; }
+
+/* ====================================================
+   RESPONSIVE
+   ==================================================== */
+@media (max-width: 700px) {
+  .anatomy-grid { grid-template-columns: 1fr; }
+  .pan-header { grid-template-columns: 1fr; }
+  .boss-card.duo { grid-column: span 1; }
+  .boss-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 1.8rem; }
+  .pan-nav { border-bottom: none; }
+  .pan-tab { border: 1px solid var(--c-shell-edge); margin: 0.2rem; border-radius: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tl-item { transition: none; opacity: 1; transform: none; }
+  .boss-card, .anat-card { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="rune-bg" aria-hidden="true"></div>
+
+<svg style="display:none" aria-hidden="true">
+<defs>
+  <symbol id="ico-pattern" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <circle cx="20" cy="20" r="6"  fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <circle cx="20" cy="20" r="2"  fill="currentColor"/>
+  </symbol>
+  <symbol id="ico-arena" viewBox="0 0 40 40">
+    <rect x="6" y="6" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M6 28 L14 20 L20 26 L28 14 L34 20" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+  </symbol>
+  <symbol id="ico-chain" viewBox="0 0 40 40">
+    <circle cx="13" cy="20" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="27" cy="20" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <line x1="13" y1="20" x2="27" y2="20" stroke="currentColor" stroke-width="1"/>
+  </symbol>
+  <symbol id="ico-phases" viewBox="0 0 40 40">
+    <path d="M20 4 A16 16 0 0 1 20 36 A8 8 0 0 0 20 20 A8 8 0 0 1 20 4 Z" fill="currentColor" opacity="0.6"/>
+    <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="ico-radiance" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+      <line x1="20" y1="4"  x2="20" y2="10"/>
+      <line x1="20" y1="30" x2="20" y2="36"/>
+      <line x1="4"  y1="20" x2="10" y2="20"/>
+      <line x1="30" y1="20" x2="36" y2="20"/>
+      <line x1="8.5"  y1="8.5"  x2="12.8" y2="12.8"/>
+      <line x1="27.2" y1="27.2" x2="31.5" y2="31.5"/>
+      <line x1="31.5" y1="8.5"  x2="27.2" y2="12.8"/>
+      <line x1="12.8" y1="27.2" x2="8.5"  y2="31.5"/>
+    </g>
+  </symbol>
+</defs>
+</svg>
+
+<header class="hero">
+  <span class="hero-eyebrow">Godmaster · Templo dos Deuses · Hallownest</span>
+  <h1>
+    <em>Os Cinco</em>
+    Panteões
+  </h1>
+</p>
+  <p class="hero-lede">Cinco santuários de combate, quarenta e dois guardiões encadeados, um único caminho sem retorno — a descida que define mestria.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>5</strong><span>Panteões</span></div>
+    <div class="hero-stat"><strong>42</strong><span>Guardiões</span></div>
+    <div class="hero-stat"><strong>0</strong><span>Bancos</span></div>
+    <div class="hero-stat"><strong>∞</strong><span>Tentativas</span></div>
+  </div>
+</header>
+<div class="hero-divider"></div>
+
+<main>
+
+<section class="intro-text">
+  <span class="sec-eyebrow">O que são os Panteões</span>
+  <h2 class="sec-title">A soma de todo um reino caído</h2>
+  <p>No coração do <strong>Temple of the Gods</strong>, em Godhome — o reino que existe apenas no sonho coletivo das divindades de Hallownest — cinco câmaras guardadas selam a essência de tudo que foi enfrentado nas ruínas, florestas e abismos lá fora. Cada panteão é uma corrida contínua contra um conjunto de guardiões: sem bancos para recuperação, sem retorno ao meio do percurso, com a vida que resta de uma luta sendo exatamente a vida que se carrega para a seguinte.</p>
+  <p>Mais do que uma lista de confrontos, os panteões funcionam como uma <strong>curva narrativa de habilidade</strong>: os primeiros guardiões testam padrões já vistos; os últimos cobram domínio absoluto de cada reflexo construído ao longo de dezenas de horas.</p>
+
+  <blockquote class="lore-quote">
+    <p>Aqui os deuses se encontram em batalha eterna. Prove sua força contra eles e suba ao trono vazio que aguarda o mais poderoso de todos.</p>
+    <cite>— Inscrição no Temple of the Gods</cite>
+  </blockquote>
+</section>
+
+<section>
+  <span class="sec-eyebrow">Estrutura dos confrontos</span>
+  <h2 class="sec-title">Anatomia de um guardião</h2>
+  <p class="sec-body">Quatro princípios que atravessam cada chefe, do mais simples ao mais devastador.</p>
+
+  <div class="anatomy-grid">
+    <div class="anat-card" style="--accent-color:var(--masters)">
+      <svg class="anat-glyph" viewBox="0 0 40 40"><use href="#ico-pattern"/></svg>
+      <h3>Padrões legíveis</h3>
+      <p>Todo ataque carrega um sinal de preparação — uma postura, um brilho, uma pausa. Dominar um guardião é aprender a gramática de seus movimentos antes que ele os execute.</p>
+    </div>
+    <div class="anat-card" style="--accent-color:var(--hunters)">
+      <svg class="anat-glyph" viewBox="0 0 40 40"><use href="#ico-arena"/></svg>
+      <h3>Arenas como regra</h3>
+      <p>O formato do chão, a presença de plataformas e o tamanho do espaço moldam a estratégia tanto quanto o próprio inimigo. A mesma esquiva que salva em uma arena pode ser fatal em outra.</p>
+    </div>
+    <div class="anat-card" style="--accent-color:var(--nightmare)">
+      <svg class="anat-glyph" viewBox="0 0 40 40"><use href="#ico-chain"/></svg>
+      <h3>Encadeamento sem descanso</h3>
+      <p>Sem bancos entre as lutas, a resistência se torna parte do desafio: vencer um guardião difícil com vida e alma reduzidas pesa tanto quanto o combate em si.</p>
+    </div>
+    <div class="anat-card" style="--accent-color:var(--knowledge)">
+      <svg class="anat-glyph" viewBox="0 0 40 40"><use href="#ico-phases"/></svg>
+      <h3>Identidade e fases</h3>
+      <p>Cada guardião tem silhueta, trilha sonora e ritmo únicos — do cômico ao melancólico ao apocalíptico. Vários revelam uma segunda fase mais agressiva quando a primeira defesa cede.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="sec-eyebrow">Os cinco santuários</span>
+  <h2 class="sec-title">Pantheons of Hallownest</h2>
+  <p class="sec-body">Selecione um panteão para ver seus guardiões e o desafio real que cada câmara impõe.</p>
+
+  <nav class="pan-nav" role="tablist" aria-label="Panteões">
+    <button class="pan-tab active" role="tab" aria-selected="true"  aria-controls="pan-1" style="--tab-color:var(--masters)">I · Master</button>
+    <button class="pan-tab"        role="tab" aria-selected="false" aria-controls="pan-2" style="--tab-color:var(--hunters)">II · Artist</button>
+    <button class="pan-tab"        role="tab" aria-selected="false" aria-controls="pan-3" style="--tab-color:var(--nightmare)">III · Sage</button>
+    <button class="pan-tab"        role="tab" aria-selected="false" aria-controls="pan-4" style="--tab-color:var(--knowledge)">IV · Knight</button>
+    <button class="pan-tab"        role="tab" aria-selected="false" aria-controls="pan-5" style="--tab-color:var(--lords)">V · Hallownest</button>
+  </nav>
+
+  <div
+    class="pan-panel active"
+    id="pan-1"
+    role="tabpanel"
+    style="
+      --pan-color:var(--masters);
+      --bg-image:url('https://static.wikia.nocookie.net/hollowknight/images/a/af/Screenshot_HK_Pantheon_of_the_Master_02.png/revision/latest/scale-to-width-down/1000?cb=20210417133017');
+    "
+  >
+    <div class="pan-header">
+      <div class="pan-header-left">
+        <div class="pan-number" aria-hidden="true">I</div>
+        <span class="pan-subtitle">Primeiro Panteão · Godhome</span>
+        <h3 class="pan-title">Pantheon of the Master</h3>
+        <p class="pan-desc">O santuário de entrada. Os guardiões aqui já foram encontrados nas primeiras horas do jogo — mas o encadeamento sem descanso revela nuances que o combate isolado jamais exigiu.</p>
+      </div>
+      <div class="pan-badge"><strong>10</strong><span>Guardiões</span></div>
+    </div>
+
+    <div class="area-stripe">O Básico Essencial</div>
+    <div class="boss-grid">
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/4/41/B_Vengefly_King.png/revision/latest?cb=20170410164428" alt="Vengefly King" /><span class="boss-order">Guardian I</span><h3 class="boss-name">Vengefly King</h3><p class="boss-desc">Atacante aéreo rápido; o tempo é essencial.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/b/bc/Gruz_Mother_Awake.png/revision/latest?cb=20181124144430" alt="Gruz Mother" /><span class="boss-order">Guardian II</span><h3 class="boss-name">Gruz Mother</h3><p class="boss-desc">Investidas poderosas e invocações de servos.</p></div>
+      <div class="boss-card">
+        <img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/9/98/B_False_Knight.png/revision/latest?cb=20181129012523" alt="False Knight" />
+        <span class="boss-order">Guardian III</span>
+        <h3 class="boss-name">False Knight</h3>
+        <p class="boss-desc">Golpes pesados, porém previsíveis.</p>
+        <span class="boss-tag" style="color:var(--masters)">Armadura Frágil</span>
+      </div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/6/63/B_Massive_Moss_Charger.png/revision/latest?cb=20170411222702" alt="Massive Moss Charger" /><span class="boss-order">Guardian IV</span><h3 class="boss-name">Massive Moss Charger</h3><p class="boss-desc">Investidas lentas, porém devastadoras; desvie por último.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/8/80/B_Hornet2.png/revision/latest?cb=20251028035041" alt="Hornet (Protector)" /><span class="boss-order">Guardian V</span><h3 class="boss-name">Hornet (Protector)</h3><p class="boss-desc">Golpes ágeis e contra-ataques rápidos.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/3/33/HJ_Gorb.png/revision/latest?cb=20170409172409" alt="Gorb" /><span class="boss-order">Guardian VI</span><h3 class="boss-name">Gorb</h3><p class="boss-desc">Resistente; lança projéteis à distância.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/7/76/Dung_Defender_Idle.png/revision/latest?cb=20181129012118" alt="Dung Defender" /><span class="boss-order">Guardian VII</span><h3 class="boss-name">Dung Defender</h3><p class="boss-desc">Rajadas de ataques; mantenha distância.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/e/eb/Soul_Warrior_Idle.png/revision/latest?cb=20190107040402" alt="Soul Warrior" /><span class="boss-order">Guardian VIII</span><h3 class="boss-name">Soul Warrior</h3><p class="boss-desc">Movimentos equilibrados com explosões de alma.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/8/81/Mawlek_Idle.png/revision/latest?cb=20181128204921" alt="Brooding Mawlek" /><span class="boss-order">Guardian IX</span><h3 class="boss-name">Brooding Mawlek</h3><p class="boss-desc">Investidas erráticas e pressão corpo a corpo.</p></div>
+      <div class="boss-card duo final-boss">
+        <img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/d/d1/B_Oro_%26_Mato.png/revision/latest?cb=20180921224019" alt="Brothers Oro & Mato" />
+        <span class="boss-order">Guardian X · Confronto Final</span>
+        <h3 class="boss-name">Brothers Oro & Mato</h3>
+        <p class="boss-desc">Os mestres da técnica da lâmina atuam em dupla. Exige controlar múltiplos inimigos simultaneamente na arena.</p>
+        <span class="boss-tag" style="color:var(--masters)">Mestres da Lâmina</span>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="pan-panel"
+    id="pan-2"
+    role="tabpanel"
+    style="
+      --pan-color:var(--hunters);
+      --bg-image:url('https://static.wikia.nocookie.net/hollowknight/images/0/0f/Screenshot_HK_Pantheon_of_the_Artist_02.png/revision/latest/scale-to-width-down/1000?cb=20210417133259');
+    "
+  >
+    <div class="pan-header">
+      <div class="pan-header-left">
+        <div class="pan-number" aria-hidden="true">II</div>
+        <span class="pan-subtitle">Segundo Panteão · Godhome</span>
+        <h3 class="pan-title">Pantheon of the Artist</h3>
+        <p class="pan-desc">Um salto para guerreiros aéreos, feitiçaria e arenas não convencionais. O controle de espaço e punição de posicionamento descuidado assumem o foco.</p>
+      </div>
+      <div class="pan-badge"><strong>10</strong><span>Guardiões</span></div>
+    </div>
+
+    <div class="area-stripe">Geometria e Espaço</div>
+    <div class="boss-grid">
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/f/f9/HJ_Xero.png/revision/latest?cb=20170409172918" alt="Xero" /><span class="boss-order">Guardian I</span><h3 class="boss-name">Xero</h3><p class="boss-desc">Estocadas rápidas e contra-ataques induzidos.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/0/02/B_Crystal_Guardian.png/revision/latest?cb=20170412170806" alt="Crystal Guardian" /><span class="boss-order">Guardian II</span><h3 class="boss-name">Crystal Guardian</h3><p class="boss-desc">Estilhaços de cristal e cortes precisos.</p></div>
+      <div class="boss-card">
+        <img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/0/0d/Soul_Master_Idle.png/revision/latest?cb=20190107042742" alt="Soul Master" />
+        <span class="boss-order">Guardian III</span>
+        <h3 class="boss-name">Soul Master</h3>
+        <p class="boss-desc">Arcos amplos de alma e enganos por teleporte.</p>
+      </div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/0/09/B_Oblobble.png/revision/latest?cb=20170412202039" alt="Oblobbles" /><span class="boss-order">Guardian IV</span><h3 class="boss-name">Oblobbles</h3><p class="boss-desc">Movimentos imprevisíveis; ataque nas exposições.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/2/2d/B_Mantis_Lords-2.png/revision/latest?cb=20180821145144" alt="Mantis Lords" /><span class="boss-order">Guardian V</span><h3 class="boss-name">Mantis Lords</h3><p class="boss-desc">Um duelo preciso de contra-ataques e fintas.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/2/29/HJ_Marmu.png/revision/latest?cb=20170409173602" alt="Marmu" /><span class="boss-order">Guardian VI</span><h3 class="boss-name">Marmu</h3><p class="boss-desc">Pequenos saltos e seguimentos rápidos.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/1/1b/B_Flukemarm.png/revision/latest?cb=20170412131642" alt="Flukemarm" /><span class="boss-order">Guardian VII</span><h3 class="boss-name">Flukemarm</h3><p class="boss-desc">Controle de enxame e perigos ambientais.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/5/57/Broken_Vessel_Idle.png/revision/latest?cb=20181128202748" alt="Broken Vessel" /><span class="boss-order">Guardian VIII</span><h3 class="boss-name">Broken Vessel</h3><p class="boss-desc">Investidas implacáveis; reajuste o espaçamento com frequência.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/e/ee/HJ_Galien.png/revision/latest?cb=20170409173257" alt="Galien" /><span class="boss-order">Guardian IX</span><h3 class="boss-name">Galien</h3><p class="boss-desc">Combos elegantes e seguimentos potentes.</p></div>
+      <div class="boss-card duo final-boss">
+        <img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/9/96/B_Paintmaster_Sheo.png/revision/latest?cb=20180921224104" alt="Paintmaster Sheo" />
+        <span class="boss-order">Guardian X · Confronto Final</span>
+        <h3 class="boss-name">Paintmaster Sheo</h3>
+        <p class="boss-desc">Mestre das cores; adapte-se rapidamente às zonas pintadas.</p>
+        <span class="boss-tag" style="color:var(--hunters)">Mestre das Cores</span>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="pan-panel"
+    id="pan-3"
+    role="tabpanel"
+    style="
+      --pan-color:var(--nightmare);
+      --bg-image:url('https://static.wikia.nocookie.net/hollowknight/images/1/14/Screenshot_HK_Pantheon_of_the_Sage_02.png/revision/latest/scale-to-width-down/1000?cb=20210417133532');
+    "
+  >
+    <div class="pan-header">
+      <div class="pan-header-left">
+        <div class="pan-number" aria-hidden="true">III</div>
+        <span class="pan-subtitle">Terceiro Panteão · Godhome</span>
+        <h3 class="pan-title">Pantheon of the Sage</h3>
+        <p class="pan-desc">Um severo teste de leitura em velocidade. Este panteão reúne manipuladores de arena exímios e guerreiros de alta mobilidade.</p>
+      </div>
+      <div class="pan-badge"><strong>10</strong><span>Guardiões</span></div>
+    </div>
+
+    <div class="area-stripe">Agilidade e Foco</div>
+    <div class="boss-grid">
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/a/a0/Hive_knight.png/revision/latest?cb=20180429181144" alt="Hive Knight" /><span class="boss-order">Guardian I</span><h3 class="boss-name">Hive Knight</h3><p class="boss-desc">Enxames rápidos e investidas punçantes.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/0/01/HJ_Elder_Hu.png/revision/latest?cb=20170409173102" alt="Elder Hu" /><span class="boss-order">Guardian II</span><h3 class="boss-name">Elder Hu</h3><p class="boss-desc">Alcance surpreendente e contra-ataques defensivos.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/d/db/The_Collector_Idle.png/revision/latest?cb=20181128221937" alt="The Collector" /><span class="boss-order">Guardian III</span><h3 class="boss-name">The Collector</h3><p class="boss-desc">Invoca lacaios; elimine os adicionais rapidamente.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/d/d3/B_God_Tamer.png/revision/latest?cb=20170412204109" alt="God Tamer" /><span class="boss-order">Guardian IV</span><h3 class="boss-name">God Tamer</h3><p class="boss-desc">Precisão e tempo abrem sua guarda.</p></div>
+      <div class="boss-card">
+        <img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/5/5b/B_Grimm.png/revision/latest?cb=20180830225120" alt="Troupe Master Grimm" />
+        <span class="boss-order">Guardian V</span>
+        <h3 class="boss-name">Troupe Master Grimm</h3>
+        <p class="boss-desc">Padrões rituais que culminam em um final explosivo.</p>
+      </div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/1/17/B_Grey_Prince_Zote.png/revision/latest?cb=20170803164547" alt="Grey Prince Zote" /><span class="boss-order">Guardian VI</span><h3 class="boss-name">Grey Prince Zote</h3><p class="boss-desc">Teatralidade bombástica que esconde pequenas aberturas.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/4/49/B_Uumuu.png/revision/latest?cb=20170412092250" alt="Uumuu" /><span class="boss-order">Guardian VII</span><h3 class="boss-name">Uumuu</h3><p class="boss-desc">Armadilhas e controle de área — paciência vence.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/8/80/B_Hornet2.png/revision/latest?cb=20251028035041" alt="Hornet (Sentinel)" /><span class="boss-order">Guardian VIII</span><h3 class="boss-name">Hornet (Sentinel)</h3><p class="boss-desc">Ataques rápidos e precisos que exigem parries exatos.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/3/39/Nosk_idle.png/revision/latest?cb=20181218191001" alt="Nosk" /><span class="boss-order">Guardian IX</span><h3 class="boss-name">Nosk</h3><p class="boss-desc">Golpes de emboscada e agarrões enganosos.</p></div>
+      <div class="boss-card duo final-boss">
+        <img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/e/ea/B_Great_Nailsage_Sly.png/revision/latest?cb=20180921224133" alt="Great Nailsage Sly" />
+        <span class="boss-order">Guardian X · Confronto Final</span>
+        <h3 class="boss-name">Great Nailsage Sly</h3>
+        <p class="boss-desc">Um mestre da agilidade compacto que se volta ao caos; prova de combos.</p>
+        <span class="boss-tag" style="color:var(--nightmare)">Velocidade Absoluta</span>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="pan-panel"
+    id="pan-4"
+    role="tabpanel"
+    style="
+      --pan-color:var(--knowledge);
+      --bg-image:url('https://static.wikia.nocookie.net/hollowknight/images/5/5e/Screenshot_HK_Pantheon_of_the_Knight_03.png/revision/latest/scale-to-width-down/1000?cb=20210417133925');
+    "
+  >
+    <div class="pan-header">
+      <div class="pan-header-left">
+        <div class="pan-number" aria-hidden="true">IV</div>
+        <span class="pan-subtitle">Quarto Panteão · Godhome</span>
+        <h3 class="pan-title">Pantheon of the Knight</h3>
+        <p class="pan-desc">Chefes em suas versões aprimoradas e guerreiros implacáveis preparam a antecâmara para a ascensão final.</p>
+      </div>
+      <div class="pan-badge"><strong>10</strong><span>Guardiões</span></div>
+    </div>
+
+    <div class="area-stripe">Domínio e Pressão</div>
+    <div class="boss-grid">
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/0/02/B_Crystal_Guardian.png/revision/latest?cb=20170412170806" alt="Enraged Guardian" /><span class="boss-order">Guardian I</span><h3 class="boss-name">Enraged Guardian</h3><p class="boss-desc">Estado enfurecido aumenta velocidade e ferocidade.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/9/9d/Lost-Kin.png/revision/latest?cb=20200124123329" alt="Lost Kin" /><span class="boss-order">Guardian II</span><h3 class="boss-name">Lost Kin</h3><p class="boss-desc">Ecos de lutas antigas; rápido e punitivo.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/5/5b/HJ_No_Eyes.png/revision/latest?cb=20170409173635" alt="No Eyes" /><span class="boss-order">Guardian III</span><h3 class="boss-name">No Eyes</h3><p class="boss-desc">Ataques implacáveis com janelas de vulnerabilidade curtas.</p></div>
+      <div class="boss-card">
+        <img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/1/1e/Traitor_Lord_Idle.png/revision/latest?cb=20181201164917" alt="Traitor Lord" />
+        <span class="boss-order">Guardian IV</span>
+        <h3 class="boss-name">Traitor Lord</h3>
+        <p class="boss-desc">Combos pesados e táticas de controle de palco.</p>
+      </div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/a/a7/B_White_Defender.png/revision/latest?cb=20170803164634" alt="White Defender" /><span class="boss-order">Guardian V</span><h3 class="boss-name">White Defender</h3><p class="boss-desc">Explosões de alto dano com aberturas breves.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/a/ac/Failed-Champion.png/revision/latest?cb=20170422203704" alt="Failed Champion" /><span class="boss-order">Guardian VI</span><h3 class="boss-name">Failed Champion</h3><p class="boss-desc">Um teste furioso de ofensa e defesa bruta.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/4/4a/HJ_Markoth.png/revision/latest?cb=20170409173511" alt="Markoth" /><span class="boss-order">Guardian VII</span><h3 class="boss-name">Markoth</h3><p class="boss-desc">Defensor estoico com fases de ataque em camadas.</p></div>
+      <div class="boss-card">
+        <img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/5/5d/Watcher_Knight_Idle.png/revision/latest?cb=20190105040651" alt="Watcher Knights" />
+        <span class="boss-order">Guardian VIII</span>
+        <h3 class="boss-name">Watcher Knights</h3>
+        <p class="boss-desc">Ataques por fases vindos de múltiplas direções.</p>
+      </div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/c/cf/B_Soulmaster.png/revision/latest?cb=20180821144031" alt="Soul Tyrant" /><span class="boss-order">Guardian IX</span><h3 class="boss-name">Soul Tyrant</h3><p class="boss-desc">Bombardeios de alma e amplo controle de área.</p></div>
+      <div class="boss-card duo final-boss">
+        <img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/8/88/Armoured_Vessel.png/revision/latest?cb=20180903221830" alt="Pure Vessel" />
+        <span class="boss-order">Guardian X · Confronto Final</span>
+        <h3 class="boss-name">Pure Vessel</h3>
+        <p class="boss-desc">A versão incorruptível; precisão e resistência são exigidas.</p>
+        <span class="boss-tag" style="color:var(--knowledge)">Muralha Final</span>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="pan-panel"
+    id="pan-5"
+    role="tabpanel"
+    style="
+      --pan-color:var(--lords);
+      --bg-image:url('https://static.wikia.nocookie.net/hollowknight/images/b/b2/Screenshot_HK_Pantheon_of_Hallownest_02.png/revision/latest/scale-to-width-down/1000?cb=20201002081945');
+    "
+  >
+    <div class="pan-header">
+      <div class="pan-header-left">
+        <div class="pan-number" aria-hidden="true">V</div>
+        <span class="pan-subtitle">Quinto Panteão · Godhome</span>
+        <h3 class="pan-title">Pantheon of Hallownest</h3>
+        <p class="pan-desc">O desafio supremo e a prova final. 42 guardiões encadeados sem trégua. Os marcos-chave de exaustão da corrida estão listados aqui.</p>
+      </div>
+      <div class="pan-badge"><strong>42</strong><span>Guardiões</span></div>
+    </div>
+
+    <div class="area-stripe">A Subida até o Topo (Marcos)</div>
+    <div class="boss-grid">
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/4/41/B_Vengefly_King.png/revision/latest?cb=20170410164428" alt="Vengefly King" /><span class="boss-order">Guardian I</span><h3 class="boss-name">Vengefly King</h3><p class="boss-desc">Atacante aéreo rápido; o tempo é essencial.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/b/bc/Gruz_Mother_Awake.png/revision/latest?cb=20181124144430" alt="Gruz Mother" /><span class="boss-order">Guardian II</span><h3 class="boss-name">Gruz Mother</h3><p class="boss-desc">Investidas poderosas e invocações de servos.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/9/98/B_False_Knight.png/revision/latest?cb=20181129012523" alt="False Knight" /><span class="boss-order">Guardian III</span><h3 class="boss-name">False Knight</h3><p class="boss-desc">Golpes pesados, porém previsíveis.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/6/63/B_Massive_Moss_Charger.png/revision/latest?cb=20170411222702" alt="Massive Moss Charger" /><span class="boss-order">Guardian IV</span><h3 class="boss-name">Massive Moss Charger</h3><p class="boss-desc">Investidas lentas, porém devastadoras; desvie por último.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/8/80/B_Hornet2.png/revision/latest?cb=20251028035041" alt="Hornet Protector" /><span class="boss-order">Guardian V</span><h3 class="boss-name">Hornet Protector</h3><p class="boss-desc">Golpes ágeis e contra-ataques rápidos.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/3/33/HJ_Gorb.png/revision/latest?cb=20170409172409" alt="Gorb" /><span class="boss-order">Guardian VI</span><h3 class="boss-name">Gorb</h3><p class="boss-desc">Resistente; lança projéteis à distância.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/7/76/Dung_Defender_Idle.png/revision/latest?cb=20181129012118" alt="Dung Defender" /><span class="boss-order">Guardian VII</span><h3 class="boss-name">Dung Defender</h3><p class="boss-desc">Rajadas de ataques; mantenha distância.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/e/eb/Soul_Warrior_Idle.png/revision/latest?cb=20190107040402" alt="Soul Warrior" /><span class="boss-order">Guardian VIII</span><h3 class="boss-name">Soul Warrior</h3><p class="boss-desc">Movimentos equilibrados com explosões de alma.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/8/81/Mawlek_Idle.png/revision/latest?cb=20181128204921" alt="Brooding Mawlek" /><span class="boss-order">Guardian IX</span><h3 class="boss-name">Brooding Mawlek</h3><p class="boss-desc">Investidas erráticas e pressão corpo a corpo.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/d/d1/B_Oro_%26_Mato.png/revision/latest?cb=20180921224019" alt="Brothers Oro & Mato" /><span class="boss-order">Guardian X</span><h3 class="boss-name">Brothers Oro & Mato</h3><p class="boss-desc">Dupla coordenada; puna as aberturas.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/f/f9/HJ_Xero.png/revision/latest?cb=20170409172918" alt="Xero" /><span class="boss-order">Guardian XI</span><h3 class="boss-name">Xero</h3><p class="boss-desc">Estocadas rápidas com recuperação curta.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/0/02/B_Crystal_Guardian.png/revision/latest?cb=20170412170806" alt="Crystal Guardian" /><span class="boss-order">Guardian XII</span><h3 class="boss-name">Crystal Guardian</h3><p class="boss-desc">Projéteis de cristal e cortes telegráficos.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/0/0d/Soul_Master_Idle.png/revision/latest?cb=20190107042742" alt="Soul Master" /><span class="boss-order">Guardian XIII</span><h3 class="boss-name">Soul Master</h3><p class="boss-desc">Ataques de alma em ampla área e truques de teleporte.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/0/09/B_Oblobble.png/revision/latest?cb=20170412202039" alt="Oblobbles" /><span class="boss-order">Guardian XIV</span><h3 class="boss-name">Oblobbles</h3><p class="boss-desc">Movimentos imprevisíveis; ataque nas exposições.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/2/2d/B_Mantis_Lords-2.png/revision/latest?cb=20180821145144" alt="Mantis Lords" /><span class="boss-order">Guardian XV</span><h3 class="boss-name">Mantis Lords</h3><p class="boss-desc">Uma dança de golpes precisos; contra-ataque com cuidado.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/2/29/HJ_Marmu.png/revision/latest?cb=20170409173602" alt="Marmu" /><span class="boss-order">Guardian XVI</span><h3 class="boss-name">Marmu</h3><p class="boss-desc">Pequenos saltos e explosões súbitas de velocidade.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/1/1b/B_Flukemarm.png/revision/latest?cb=20170412131642" alt="Flukemarm" /><span class="boss-order">Guardian XVII</span><h3 class="boss-name">Flukemarm</h3><p class="boss-desc">Perigos ambientais e enxames imprevisíveis.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/5/57/Broken_Vessel_Idle.png/revision/latest?cb=20181128202748" alt="Broken Vessel" /><span class="boss-order">Guardian XVIII</span><h3 class="boss-name">Broken Vessel</h3><p class="boss-desc">Padrões de investida agressivos e implacáveis.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/e/ee/HJ_Galien.png/revision/latest?cb=20170409173257" alt="Galien" /><span class="boss-order">Guardian XIX</span><h3 class="boss-name">Galien</h3><p class="boss-desc">Golpes graciosos com seguimentos fortes de combo.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/9/96/B_Paintmaster_Sheo.png/revision/latest?cb=20180921224104" alt="Paintmaster Sheo" /><span class="boss-order">Guardian XX</span><h3 class="boss-name">Paintmaster Sheo</h3><p class="boss-desc">Zonas baseadas em cor exigem adaptação rápida.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/a/a0/Hive_knight.png/revision/latest?cb=20180429181144" alt="Hive Knight" /><span class="boss-order">Guardian XXI</span><h3 class="boss-name">Hive Knight</h3><p class="boss-desc">Controle de área com enxames e ferroadas.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/0/01/HJ_Elder_Hu.png/revision/latest?cb=20170409173102" alt="Elder Hu" /><span class="boss-order">Guardian XXII</span><h3 class="boss-name">Elder Hu</h3><p class="boss-desc">Alcance surpreendente e contra-ataques defensivos.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/d/db/The_Collector_Idle.png/revision/latest?cb=20181128221937" alt="The Collector" /><span class="boss-order">Guardian XXIII</span><h3 class="boss-name">The Collector</h3><p class="boss-desc">Invoca lacaios e mistura padrões de ataque.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/d/d3/B_God_Tamer.png/revision/latest?cb=20170412204109" alt="God Tamer" /><span class="boss-order">Guardian XXIV</span><h3 class="boss-name">God Tamer</h3><p class="boss-desc">Timing requintado necessário para quebrar defesas.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/5/5b/B_Grimm.png/revision/latest?cb=20180830225120" alt="Troupe Master Grimm" /><span class="boss-order">Guardian XXV</span><h3 class="boss-name">Troupe Master Grimm</h3><p class="boss-desc">Padrões rituais e final explosivo.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/5/5d/Watcher_Knight_Idle.png/revision/latest?cb=20190105040651" alt="Watcher Knights" /><span class="boss-order">Guardian XXVI</span><h3 class="boss-name">Watcher Knights</h3><p class="boss-desc">Ataques por fases vindos de múltiplas direções.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/4/49/B_Uumuu.png/revision/latest?cb=20170412092250" alt="Uumuu" /><span class="boss-order">Guardian XXVII</span><h3 class="boss-name">Uumuu</h3><p class="boss-desc">Armadilhas e controle de área — paciência vence.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/1/14/Winged_Nosk.png/revision/latest?cb=20180824042820" alt="Winged Nosk" /><span class="boss-order">Guardian XXVIII</span><h3 class="boss-name">Winged Nosk</h3><p class="boss-desc">Golpes poderosos e imprevisibilidade aérea.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/e/ea/B_Great_Nailsage_Sly.png/revision/latest?cb=20180921224133" alt="Great Nailsage Sly" /><span class="boss-order">Guardian XXIX</span><h3 class="boss-name">Great Nailsage Sly</h3><p class="boss-desc">Mestre dos combos de lâmina e golpes sombreados.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/8/80/B_Hornet2.png/revision/latest?cb=20251028035041" alt="Hornet Sentinel" /><span class="boss-order">Guardian XXX</span><h3 class="boss-name">Hornet Sentinel</h3><p class="boss-desc">Ataques rápidos e precisos que exigem parries exatos.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/0/02/B_Crystal_Guardian.png/revision/latest?cb=20170412170806" alt="Enraged Guardian" /><span class="boss-order">Guardian XXXI</span><h3 class="boss-name">Enraged Guardian</h3><p class="boss-desc">Enraged state increases speed and ferocity.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/9/9d/Lost-Kin.png/revision/latest?cb=20200124123329" alt="Lost Kin" /><span class="boss-order">Guardian XXXII</span><h3 class="boss-name">Lost Kin</h3><p class="boss-desc">Um eco de lutas passadas; rápido e punitivo.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/5/5b/HJ_No_Eyes.png/revision/latest?cb=20170409173635" alt="No Eyes" /><span class="boss-order">Guardian XXXIII</span><h3 class="boss-name">No Eyes</h3><p class="boss-desc">Ataques implacáveis com janelas de vulnerabilidade curtas.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/1/1e/Traitor_Lord_Idle.png/revision/latest?cb=20181201164917" alt="Traitor Lord" /><span class="boss-order">Guardian XXXIV</span><h3 class="boss-name">Traitor Lord</h3><p class="boss-desc">Combos pesados e táticas de controle de palco.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/a/a7/B_White_Defender.png/revision/latest?cb=20170803164634" alt="White Defender" /><span class="boss-order">Guardian XXXV</span><h3 class="boss-name">White Defender</h3><p class="boss-desc">Explosões de alto dano com aberturas breves.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/c/cf/B_Soulmaster.png/revision/latest?cb=20180821144031" alt="Soul Tyrant" /><span class="boss-order">Guardian XXXVI</span><h3 class="boss-name">Soul Tyrant</h3><p class="boss-desc">Bombardeios de alma e amplo controle de área.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/4/4a/HJ_Markoth.png/revision/latest?cb=20170409173511" alt="Markoth" /><span class="boss-order">Guardian XXXVII</span><h3 class="boss-name">Markoth</h3><p class="boss-desc">Defensor estoico com fases de ataque em camadas.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/1/17/B_Grey_Prince_Zote.png/revision/latest?cb=20170803164547" alt="Grey Prince Zote" /><span class="boss-order">Guardian XXXVIII</span><h3 class="boss-name">Grey Prince Zote</h3><p class="boss-desc">Teatral e bombástico, mas com pontos fracos.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/a/ac/Failed-Champion.png/revision/latest?cb=20170422203704" alt="Failed Champion" /><span class="boss-order">Guardian XXXIX</span><h3 class="boss-name">Failed Champion</h3><p class="boss-desc">Um teste furioso de ofensa e defesa bruta.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/0/09/B_Nightmare_King.png/revision/latest?cb=20180830225152" alt="Nightmare King Grimm" /><span class="boss-order">Guardian XL</span><h3 class="boss-name">Nightmare King Grimm</h3><p class="boss-desc">Padrões noturnos e pressão implacável.</p></div>
+      <div class="boss-card"><img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/8/88/Armoured_Vessel.png/revision/latest?cb=20180903221830" alt="Pure Vessel" /><span class="boss-order">Guardian XLI</span><h3 class="boss-name">Pure Vessel</h3><p class="boss-desc">Golpes precisos e teste de resistência por fases.</p></div>
+      <div class="boss-card duo final-boss">
+        <img class="boss-portrait" src="https://static.wikia.nocookie.net/hollowknight/images/f/fd/Absolute_Radiance_Statue.png/revision/latest?cb=20180825154758" alt="Absolute Radiance" />
+        <span class="boss-order">Guardian XLII · Confronto Final</span>
+        <h3 class="boss-name">Absolute Radiance</h3>
+        <p class="boss-desc">Um teste final ofuscante e punitivo de todas as habilidades aprendidas.</p>
+        <span class="boss-tag" style="color:var(--lords)">Ápice</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="timeline-section">
+  <div class="tl-spine" aria-hidden="true"></div>
+  <span class="sec-eyebrow">A jornada completa</span>
+  <h2 class="sec-title">Curva de dificuldade</h2>
+  <p class="sec-body" style="margin-bottom:3rem">Como os cinco panteões tecem uma progressão que começa em vocabulário básico e termina em domínio absoluto.</p>
+
+  <div class="tl-items">
+    <div class="tl-item" style="--dot-color:var(--masters)">
+      <span class="tl-dot"></span>
+      <span class="tl-label">Pantheon of the Master</span>
+      <h4>O vocabulário</h4>
+      <p>Os primeiros guardiões ensinaram os fundamentos do jogo — agora eles os testam encadeados, sem pausa para recuperação entre si.</p>
+    </div>
+    <div class="tl-item" style="--dot-color:var(--hunters)">
+      <span class="tl-dot"></span>
+      <span class="tl-label">Pantheon of the Artist</span>
+      <h4>Controle de espaço</h4>
+      <p>Bestas e predadores que definem território. O aprendizado é geográfico: não apenas esquivar de ataques, mas entender onde estar na arena.</p>
+    </div>
+    <div class="tl-item" style="--dot-color:var(--nightmare)">
+      <span class="tl-dot"></span>
+      <span class="tl-label">Pantheon of the Sage</span>
+      <h4>O primeiro choque</h4>
+      <p>O salto de dificuldade mais abrupto. Grimm e os guerreiros de estamina exigem leitura simultânea de múltiplos vetores de ameaça.</p>
+    </div>
+    <div class="tl-item" style="--dot-color:var(--knowledge)">
+      <span class="tl-dot"></span>
+      <span class="tl-label">Pantheon of the Knight</span>
+      <h4>A antecâmara</h4>
+      <p>Revisitas aprimoradas e encontros tecnicamente exigentes finalizando com o Vaso Puro. Quem sobrevive está moldado para a verdadeira provação.</p>
+    </div>
+    <div class="tl-item" style="--dot-color:var(--lords)">
+      <span class="tl-dot"></span>
+      <span class="tl-label">Pantheon of Hallownest</span>
+      <h4>A síntese final</h4>
+      <p>Uma sequência infernal com os 42 chefes do jogo. Completar este percurso sem quebrar a sequência é o teste de domínio final de Hollownest.</p>
+    </div>
+  </div>
+</section>
+
+<section class="finale">
+  <svg class="finale-glyph" width="60" height="60" viewBox="0 0 40 40"><use href="#ico-radiance"/></svg>
+  <h2>CHEGAR AO FIM É A PROVA</h2>
+  <p>Completar o Panteão de Hallownest sem perder a sequência é o verdadeiro final de Hollow Knight. Não se trata de derrotar um único guardião; trata-se de provar que nenhum deles, em conjunto, pode deter alguém que aprendeu a ler o reino até o último golpe de luz.</p>
+</section>
+
+</main>
+
+<footer>
+  <em>Hollow Knight é uma criação da Team Cherry. Este conteúdo é uma homenagem de fã, sem fins comerciais, criado para celebrar o design dos confrontos do Panteão.</em>
+</footer>
+
+<script>
+/* ── TABS E NAVEGAÇÃO ── */
+(function(){
+  var tabs   = document.querySelectorAll('.pan-tab');
+  var panels = document.querySelectorAll('.pan-panel');
+
+  tabs.forEach(function(tab, index){
+    // Clique tradicional
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      panels.forEach(function(p){ p.classList.remove('active'); });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected','true');
+      var target = document.getElementById(tab.getAttribute('aria-controls'));
+      if(target) target.classList.add('active');
+    });
+
+    // Navegação via Setas
+    tab.addEventListener('keydown', function(e){
+      if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var next;
+      if(e.key === 'ArrowRight'){
+        next = (index + 1) % tabs.length;
+      } else {
+        next = (index - 1 + tabs.length) % tabs.length;
+      }
+      tabs[next].focus();
+      tabs[next].click();
+    });
+  });
+})();
+
+/* ── TIMELINE INTERSECTION OBSERVER ── */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.tl-item').forEach(function(el){ el.classList.add('visible'); });
+    return;
+  }
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.tl-item').forEach(function(el){ el.classList.add('visible'); });
+    return;
+  }
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.tl-item').forEach(function(el){ obs.observe(el); });
+})();
+</script>
+</body>
+</html>
